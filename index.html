@@ -1,10 +1,16 @@
 <!doctype html>
-<!-- Nosso Baba - deploy via GitHub -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Nosso Baba — V3.5 Online</title>
+<title>Nosso Baba</title>
+<meta name="theme-color" content="#0b1220" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Nosso Baba" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
 <style>
 :root{--bg:#0b1220;--panel:#111827;--panel2:#172033;--text:#f8fafc;--muted:#94a3b8;--accent:#22c55e;--accent2:#16a34a;--line:#263244;--danger:#ef4444;--gold:#d4af37;--silver:#c0c0c0;--warn:#eab308}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}
@@ -34,6 +40,70 @@
 .admin-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:#0d1524;border:1px solid var(--line);border-radius:10px}.admin-role{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#fde68a}.recovery-hint{font-size:13px;color:var(--muted);margin-top:8px}
 @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.sidebar-footer{position:static;margin-top:18px}.main{padding:18px}.grid.cols2,.grid.cols3{grid-template-columns:1fr}.form-grid,.form-grid.six{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start;flex-direction:column}.player-toolbar .count{margin-left:0}.match{grid-template-columns:1fr 80px 18px 80px 1fr}.match .remove-match{grid-column:1/-1}.team-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.player-help-grid{grid-template-columns:1fr}.form-grid,.form-grid.six{grid-template-columns:1fr}.match{grid-template-columns:1fr 1fr}.match>div:nth-child(3){display:none}}
+
+/* ===== V4.0 — refinamento visual + mobile-first/PWA ===== */
+html{background:#08111f;scroll-behavior:smooth}
+body{background:
+  radial-gradient(circle at 15% -10%,rgba(34,197,94,.12),transparent 34rem),
+  radial-gradient(circle at 90% 10%,rgba(59,130,246,.08),transparent 30rem),
+  var(--bg);min-height:100vh}
+button,.btn,input,select,textarea{transition:border-color .18s ease,background-color .18s ease,transform .12s ease,box-shadow .18s ease}
+button:active,.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 8px 22px rgba(34,197,94,.13)}
+.btn.primary:hover{box-shadow:0 10px 26px rgba(34,197,94,.2)}
+.panel,.player,.history-card,.recording-card,.login-card,.onboarding-card{box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.panel{background:linear-gradient(180deg,rgba(23,32,51,.72),rgba(17,24,39,.96));border-color:#29364a}
+.login-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#111827,#0d1524)}
+.login-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#16a34a,#4ade80,#16a34a)}
+.brand{letter-spacing:-.03em}.brand span{background:linear-gradient(135deg,#22c55e,#86efac);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-lockup{display:flex;align-items:center;gap:10px}.brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:950;letter-spacing:-.04em;background:linear-gradient(145deg,#22c55e,#0d7d3b);color:#fff;box-shadow:0 8px 20px rgba(34,197,94,.18);flex:0 0 auto}
+input:focus,select:focus,textarea:focus{border-color:#3b9f68;box-shadow:0 0 0 3px rgba(34,197,94,.10)}
+.player{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}.player:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.18)}
+.stat{letter-spacing:-.04em}.topbar h1{letter-spacing:-.035em}
+.logo-lg{box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.mobile-header,.mobile-bottom-nav,.mobile-sheet-backdrop,.mobile-sheet{display:none}
+.mobile-sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:89;backdrop-filter:blur(2px)}
+.mobile-sheet{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:90;background:#0e1728;border:1px solid #334155;border-radius:20px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.mobile-sheet.open,.mobile-sheet-backdrop.open{display:block}.mobile-sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mobile-sheet button{min-height:48px;text-align:left}
+.install-hint{font-size:11px;color:var(--muted);padding:10px 4px 2px;line-height:1.4}
+@media(max-width:900px){
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .app{display:block;padding-top:74px;padding-bottom:calc(80px + env(safe-area-inset-bottom));min-height:100dvh}
+  .sidebar{display:none!important}
+  .main{padding:14px 14px 22px;max-width:760px;margin:0 auto}
+  .mobile-header{display:flex;position:fixed;top:0;left:0;right:0;z-index:85;height:64px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(8,17,31,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(51,65,85,.8);align-items:center;gap:10px}
+  .mobile-header .brand-mark{width:38px;height:38px;border-radius:12px}.mobile-header-copy{min-width:0;flex:1}.mobile-header-title{font-weight:900;line-height:1.05}.mobile-header-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+  .mobile-baba-select{width:min(160px,42vw);font-size:12px;padding:8px 30px 8px 9px;background:#101a2b}
+  .mobile-bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:88;background:rgba(8,17,31,.97);backdrop-filter:blur(18px);border-top:1px solid #263244;padding:6px 7px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+  .mobile-bottom-nav button{border:0;background:transparent;color:#8fa1b8;min-height:56px;border-radius:12px;padding:5px 2px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:650}.mobile-bottom-nav button .mi{font-size:20px;line-height:1}.mobile-bottom-nav button.active{color:#dcfce7;background:#123121}.mobile-bottom-nav button.more-active{color:#fde68a;background:#29250f}
+  .topbar{margin-bottom:16px;gap:12px}.topbar h1{font-size:25px}.topbar>.btn,.topbar>.row+.btn{width:100%}
+  .grid.cols2{grid-template-columns:1fr}.grid.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols3>.panel:last-child:nth-child(odd){grid-column:1/-1}
+  .panel{padding:15px;border-radius:15px}.stat{font-size:28px}
+  .player-list{grid-template-columns:1fr}.player{padding:13px;border-radius:15px}.player:hover{transform:none}
+  .player-toolbar{display:grid;grid-template-columns:1fr 1fr;align-items:end}.player-toolbar .field{min-width:0;flex:auto}.player-toolbar .count{grid-column:1/-1;padding:0;margin:0}
+  .team-grid{grid-template-columns:1fr}.team{padding:12px}.team-player{padding:9px 0}
+  .presence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.presence-item{min-height:48px;padding:8px}
+  .history-teams{grid-template-columns:1fr}.recording-grid{grid-template-columns:1fr}
+  .table-wrap{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px;scrollbar-width:thin}.data-table{min-width:690px}.data-table th:first-child,.data-table td:first-child{position:sticky;left:0;background:#111827;z-index:2;box-shadow:8px 0 14px rgba(0,0,0,.12)}
+  .match{grid-template-columns:1fr 78px 18px 78px 1fr}.match .field input{padding-left:7px;padding-right:7px}
+  .space{align-items:flex-start}.round-summary{align-items:center}
+  .login{padding:14px}.login-card{padding:22px 18px;border-radius:22px}.auth-tab{min-height:46px}
+  input,select,textarea{font-size:16px;min-height:46px}.btn{min-height:44px}.btn.small{min-height:38px}
+  .modal{align-items:flex-end;padding:0}.modal-card{width:100%!important;max-width:none;border-radius:22px 22px 0 0;max-height:92dvh;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.45)}
+  .form-grid,.form-grid.six{grid-template-columns:1fr 1fr}
+  .help-tip:hover::after,.help-tip:focus::after{position:fixed;left:14px!important;right:14px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;max-width:none!important;transform:none!important}
+  .onboarding{min-height:calc(100dvh - 180px)}.onboarding-card{padding:18px}
+}
+@media(max-width:560px){
+  .main{padding-left:11px;padding-right:11px}.grid.cols3{grid-template-columns:1fr 1fr}.form-grid,.form-grid.six{grid-template-columns:1fr}.presence-grid{grid-template-columns:1fr 1fr}
+  .match{grid-template-columns:1fr 1fr}.match>div:nth-child(3){display:none}.match .remove-match{grid-column:1/-1}
+  .player-toolbar{grid-template-columns:1fr}.player-toolbar .count{grid-column:auto}.attrs{grid-template-columns:repeat(3,1fr)}
+  .mobile-baba-select{width:42vw}.mobile-sheet-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){.presence-grid{grid-template-columns:1fr}.mobile-header .brand-mark{display:none}.mobile-baba-select{width:48vw}.mobile-bottom-nav button{font-size:9px}}
+@media(display-mode:standalone){.pwa-browser-only{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -64,8 +134,33 @@
 </div>
 
 <div id="appScreen" class="app hidden">
+  <header class="mobile-header">
+    <div class="brand-mark">NB</div>
+    <div class="mobile-header-copy"><div class="mobile-header-title">Nosso Baba</div><div class="mobile-header-sub" id="mobileBabaName">Seu baba</div></div>
+    <select id="mobileBabaSelector" class="mobile-baba-select" aria-label="Baba atual"></select>
+  </header>
+  <nav class="mobile-bottom-nav" id="mobileNav" aria-label="Navegação principal">
+    <button class="active" data-view="dashboard"><span class="mi">⌂</span><span>Início</span></button>
+    <button data-view="players"><span class="mi">♟</span><span>Jogadores</span></button>
+    <button data-view="new-round"><span class="mi">⚽</span><span>Rodada</span></button>
+    <button data-view="stats"><span class="mi">★</span><span>Ranking</span></button>
+    <button id="mobileMoreBtn" type="button"><span class="mi">•••</span><span>Mais</span></button>
+  </nav>
+  <div class="mobile-sheet-backdrop" id="mobileSheetBackdrop"></div>
+  <div class="mobile-sheet" id="mobileMoreSheet" aria-label="Mais opções">
+    <div class="mobile-sheet-grid">
+      <button class="btn ghost" data-view="history">Histórico</button>
+      <button class="btn ghost" data-view="old-round">Rodada anterior</button>
+      <button class="btn ghost" data-view="recordings">Gravações</button>
+      <button class="btn ghost" data-view="settings">Configurar Baba</button>
+      <button class="btn ghost" id="mobileNewBabaBtn" type="button">+ Novo Baba</button>
+      <button class="btn ghost" id="mobileInstallBtn" type="button">Instalar aplicativo</button>
+      <button class="btn danger" id="mobileLogoutBtn" type="button">Sair</button>
+    </div>
+    <div class="install-hint" id="mobileInstallHint">No Android/Chrome, o Nosso Baba pode ser instalado na tela inicial. No iPhone, use Compartilhar → Adicionar à Tela de Início.</div>
+  </div>
   <aside class="sidebar">
-    <div class="brand">Nosso <span>Baba</span></div>
+    <div class="brand-lockup" style="margin:2px 10px 18px"><div class="brand-mark">NB</div><div class="brand">Nosso <span>Baba</span></div></div>
     <div class="baba-switch"><label>Baba atual</label><select id="babaSelector"></select><button class="btn small ghost baba-create-link" id="newBabaBtn" type="button">+ Novo Baba</button></div>
     <div class="nav" id="nav">
       <button class="active" data-view="dashboard">Início</button>
@@ -213,7 +308,7 @@ async function loadOnline(){
  if(recIds.length){const rpQ=await sb.from('recording_players').select('*').in('recording_id',recIds);if(rpQ.error)throw rpQ.error;state.recordingPlayers=rpQ.data||[]}else state.recordingPlayers=[];
  renderBabaSelector();render();
 }
-function renderNoBaba(){currentView='onboarding';document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));document.getElementById('view').innerHTML=`<div class="onboarding"><div class="onboarding-card"><div class="brand">Nosso <span>Baba</span></div><h1 style="margin-bottom:6px">Crie seu primeiro Baba</h1><p class="muted">Sua conta está pronta. Agora crie o grupo que você vai administrar. Os jogadores serão cadastrados dentro dele e não ficam misturados com outros babas.</p><div class="grid cols3" style="margin:18px 0"><div class="panel"><b>1</b><div class="muted">Crie o Baba</div></div><div class="panel"><b>2</b><div class="muted">Cadastre jogadores</div></div><div class="panel"><b>3</b><div class="muted">Registre rodadas</div></div></div><button class="btn primary" onclick="openBabaCreateModal(true)">Criar meu primeiro Baba</button></div></div>`}
+function renderNoBaba(){currentView='onboarding';document.querySelectorAll('#nav button,#mobileNav button').forEach(b=>b.classList.remove('active'));document.getElementById('view').innerHTML=`<div class="onboarding"><div class="onboarding-card"><div class="brand">Nosso <span>Baba</span></div><h1 style="margin-bottom:6px">Crie seu primeiro Baba</h1><p class="muted">Sua conta está pronta. Agora crie o grupo que você vai administrar. Os jogadores serão cadastrados dentro dele e não ficam misturados com outros babas.</p><div class="grid cols3" style="margin:18px 0"><div class="panel"><b>1</b><div class="muted">Crie o Baba</div></div><div class="panel"><b>2</b><div class="muted">Cadastre jogadores</div></div><div class="panel"><b>3</b><div class="muted">Registre rodadas</div></div></div><button class="btn primary" onclick="openBabaCreateModal(true)">Criar meu primeiro Baba</button></div></div>`}
 async function renderSession(){const {data:{session}}=await sb.auth.getSession();const logged=!!session;document.getElementById('loginScreen').classList.toggle('hidden',logged);document.getElementById('appScreen').classList.toggle('hidden',!logged);if(logged){state.user=session.user;document.getElementById('sessionEmail').textContent=session.user.email||'';try{setBusy(true);await loadOnline()}catch(e){document.getElementById('view').innerHTML=statusBox('Erro ao carregar o banco: '+(e.message||e),'error')}finally{setBusy(false)}}else{state.user=null;state.babas=[];state.activeBabaId=null}}
 function setAuthMode(mode){const login=mode==='login';document.getElementById('loginFormBox').classList.toggle('hidden',!login);document.getElementById('signupFormBox').classList.toggle('hidden',login);document.getElementById('authLoginTab').classList.toggle('active',login);document.getElementById('authSignupTab').classList.toggle('active',!login);document.getElementById('loginMsg').innerHTML=''}
 document.getElementById('authLoginTab').onclick=()=>setAuthMode('login');document.getElementById('authSignupTab').onclick=()=>setAuthMode('signup');
@@ -228,10 +323,24 @@ document.getElementById('logoutBtn').onclick=()=>sb.auth.signOut();sb.auth.onAut
 function openBabaCreateModal(first=false){document.getElementById('babaCreateModal').classList.add('open');document.getElementById('babaCreateTitle').textContent=first?'Crie seu primeiro Baba':'Novo Baba';document.getElementById('babaCreateForm').reset();document.getElementById('newBabaLinePlayers').value='6'}
 function closeBabaCreateModal(){document.getElementById('babaCreateModal').classList.remove('open')}
 document.getElementById('newBabaBtn').onclick=()=>openBabaCreateModal(false);
+let deferredInstallPrompt=null;
+function openMobileSheet(){document.getElementById('mobileMoreSheet')?.classList.add('open');document.getElementById('mobileSheetBackdrop')?.classList.add('open');document.getElementById('mobileMoreBtn')?.classList.add('more-active')}
+function closeMobileSheet(){document.getElementById('mobileMoreSheet')?.classList.remove('open');document.getElementById('mobileSheetBackdrop')?.classList.remove('open');if(!['history','old-round','recordings','settings'].includes(currentView))document.getElementById('mobileMoreBtn')?.classList.remove('more-active')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('mobileInstallBtn');if(b)b.textContent='Instalar aplicativo'});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;const b=document.getElementById('mobileInstallBtn');if(b)b.textContent='Aplicativo instalado'});
+async function installPwa(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;closeMobileSheet();return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);alert(ios?'No iPhone/iPad: toque em Compartilhar e depois em “Adicionar à Tela de Início”.':'Se a opção de instalação não apareceu, use o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.')}
+document.getElementById('mobileMoreBtn').onclick=()=>document.getElementById('mobileMoreSheet').classList.contains('open')?closeMobileSheet():openMobileSheet();
+document.getElementById('mobileSheetBackdrop').onclick=closeMobileSheet;
+document.getElementById('mobileMoreSheet').onclick=e=>{const btn=e.target.closest('[data-view]');if(btn?.dataset.view)go(btn.dataset.view)};
+document.getElementById('mobileNewBabaBtn').onclick=()=>{closeMobileSheet();openBabaCreateModal(false)};
+document.getElementById('mobileInstallBtn').onclick=installPwa;
+document.getElementById('mobileLogoutBtn').onclick=()=>{closeMobileSheet();sb.auth.signOut()};
+document.getElementById('mobileNav').onclick=e=>{const btn=e.target.closest('[data-view]');if(btn?.dataset.view)go(btn.dataset.view)};
 document.getElementById('babaCreateForm').onsubmit=async e=>{e.preventDefault();const name=document.getElementById('newBabaName').value.trim(),city=document.getElementById('newBabaCity').value.trim(),description=document.getElementById('newBabaDescription').value.trim(),linePlayers=Number(document.getElementById('newBabaLinePlayers').value)||6;if(!name)return;setBusy(true);try{const bq=await sb.from('babas').insert({owner_id:state.user.id,name,city:city||null,description:description||null,line_players_per_team:linePlayers}).select().single();if(bq.error)throw bq.error;const year=String(new Date().getFullYear());const sq=await sb.from('seasons').insert({baba_id:bq.data.id,name:year,is_active:true,starts_on:`${year}-01-01`,ends_on:`${year}-12-31`}).select().single();if(sq.error)throw sq.error;const uq=await sb.from('babas').update({active_season_id:sq.data.id}).eq('id',bq.data.id);if(uq.error)throw uq.error;state.activeBabaId=bq.data.id;closeBabaCreateModal();currentView='dashboard';await loadOnline()}catch(err){alert('Erro ao criar Baba: '+(err.message||err))}finally{setBusy(false)}};
-function renderBabaSelector(){const sel=document.getElementById('babaSelector');sel.innerHTML=state.babas.length?state.babas.map(b=>`<option value="${b.id}" ${b.id===state.activeBabaId?'selected':''}>${esc(b.name)}</option>`).join(''):'<option value="">Nenhum Baba criado</option>';sel.disabled=!state.babas.length;sel.onchange=()=>{state.activeBabaId=sel.value;roundDraft=null;currentView='dashboard';render()}}
-document.getElementById('nav').onclick=e=>{const v=e.target.dataset.view;if(!v)return;go(v)};
-function go(v){currentView=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(!['new-round','old-round'].includes(v))roundDraft=null;render()}
+function renderBabaSelector(){const opts=state.babas.length?state.babas.map(b=>`<option value="${b.id}" ${b.id===state.activeBabaId?'selected':''}>${esc(b.name)}</option>`).join(''):'<option value="">Nenhum Baba criado</option>';const change=(value)=>{state.activeBabaId=value;roundDraft=null;currentView='dashboard';closeMobileSheet();renderBabaSelector();render()};const sel=document.getElementById('babaSelector');if(sel){sel.innerHTML=opts;sel.disabled=!state.babas.length;sel.onchange=()=>change(sel.value)}const msel=document.getElementById('mobileBabaSelector');if(msel){msel.innerHTML=opts;msel.disabled=!state.babas.length;msel.onchange=()=>change(msel.value)}const mn=document.getElementById('mobileBabaName');if(mn)mn.textContent=activeBaba()?.name||'Seu baba'}
+document.getElementById('nav').onclick=e=>{const btn=e.target.closest('[data-view]');const v=btn?.dataset.view;if(!v)return;go(v)};
+function syncNavActive(v){document.querySelectorAll('#nav button[data-view],#mobileNav button[data-view],#mobileMoreSheet button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));const more=document.getElementById('mobileMoreBtn');if(more)more.classList.toggle('more-active',['history','old-round','recordings','settings'].includes(v))}
+function go(v){currentView=v;syncNavActive(v);closeMobileSheet();if(!['new-round','old-round'].includes(v))roundDraft=null;render()}
 function render(){if(!state.babas.length){renderNoBaba();return}if(currentView==='players')renderPlayers();else if(currentView==='new-round')renderRoundForm(false);else if(currentView==='old-round')renderRoundForm(true);else if(currentView==='history')renderHistory();else if(currentView==='stats')renderStats();else if(currentView==='recordings')renderRecordings();else if(currentView==='settings')renderSettings();else if(currentView==='player-history')renderPlayerHistory();else renderDashboard()}
 function renderDashboard(){
  const b=activeBaba(),ps=scopedPlayers(),rs=scopedRounds(),recs=scopedRecordings();const logo=mediaUrl(b?.logo_path);
@@ -241,12 +350,12 @@ function renderDashboard(){
  const recent=[...rs].sort((a,c)=>String(c.played_on).localeCompare(String(a.played_on))).slice(0,4);
  const rankHtml=(items,key,suffix)=>items.length?`<div class="mini-ranking">${items.map((x,i)=>`<div class="mini-rank-row"><div class="mini-rank-pos">${i+1}</div><div><b>${esc(x.player.name)}</b></div><div class="mini-rank-value">${x[key]} <span class="muted" style="font-size:11px;font-weight:500">${suffix}</span></div></div>`).join('')}</div>`:'<div class="empty" style="padding:18px">Ainda não há dados nessa categoria.</div>';
  const seasonLabel=activeSeason?`Temporada ${esc(activeSeason.name)}`:'Ranking geral';
- document.getElementById('view').innerHTML=`<div class="topbar"><div class="row">${logo?`<img class="logo-lg" src="${logo}" alt="Logo">`:''}<div><h1>${esc(b?.name||'Nosso Baba')}</h1><div class="muted">V3.3.1 Online — visão geral do baba.</div></div></div><button class="btn primary" onclick="go('new-round')">+ Nova Rodada</button></div>
+ document.getElementById('view').innerHTML=`<div class="topbar"><div class="row">${logo?`<img class="logo-lg" src="${logo}" alt="Logo">`:''}<div><h1>${esc(b?.name||'Nosso Baba')}</h1><div class="muted">V4.0 — online, responsivo e instalável.</div></div></div><button class="btn primary" onclick="go('new-round')">+ Nova Rodada</button></div>
  <div class="grid cols3"><div class="panel"><div class="label">Jogadores ativos</div><div class="stat">${ps.length}</div></div><div class="panel"><div class="label">Rodadas</div><div class="stat">${rs.length}</div></div><div class="panel"><div class="label">Gravações</div><div class="stat">${recs.length}</div></div></div>
  <div class="grid cols2" style="margin-top:16px"><div class="panel"><div class="space"><div><div class="label">Artilharia</div><h3 class="section-title" style="margin-top:5px">${seasonLabel}</h3></div><button class="btn small ghost" onclick="openDashboardStats('goals')">Ver ranking</button></div>${rankHtml(topGoals,'goals','G')}</div>
  <div class="panel"><div class="space"><div><div class="label">Assistências</div><h3 class="section-title" style="margin-top:5px">${seasonLabel}</h3></div><button class="btn small ghost" onclick="openDashboardStats('assists')">Ver ranking</button></div>${rankHtml(topAssists,'assists','AST')}</div></div>
  <div class="panel" style="margin-top:16px"><div class="space"><div><div class="label">Histórico</div><h3 class="section-title" style="margin-top:5px">Últimas rodadas</h3></div><button class="btn small ghost" onclick="go('history')">Ver histórico</button></div>${recent.length?recent.map(r=>`<div class="round-summary"><div><b>${fmtDate(r.played_on)}</b><div class="muted" style="font-size:12px">${esc(seasonById(r.season_id)?.name||'Sem temporada')} • ${statusLabel(r.status)}</div></div><div>${r.champion_team_code?`<span class="winner">Time ${r.champion_team_code}</span>`:'<span class="badge">Sem campeão</span>'}</div></div>`).join(''):'<div class="empty" style="padding:18px">Nenhuma rodada registrada ainda.</div>'}</div>
- <div class="panel" style="margin-top:16px"><b>Developer Notes — V3.5.3</b><p class="muted">Contas isoladas validadas, ajuda contextual de OVR/atributos adicionada e exclusão definitiva protegida para cadastros sem histórico. A confirmação de e-mail será apontada para o endereço público assim que o site for hospedado. A base online, Storage, rankings e gravações continuam funcionando normalmente.</p></div>`
+ <div class="panel" style="margin-top:16px"><b>Developer Notes — V4.0</b><p class="muted">Primeiro passe mobile-first concluído: navegação inferior no celular, menu rápido, formulários e modais adaptados ao toque, tabelas roláveis, refinamento visual e estrutura PWA instalável. Banco, autenticação, Storage, rankings, rodadas e gravações permanecem no Supabase.</p></div>`
 }
 function openDashboardStats(metric){const b=activeBaba(),s=seasonById(b?.active_season_id);statsSort=metric;statsSeason=s?.name||'all';go('stats')}
 function sortedPlayers(){
@@ -416,7 +525,7 @@ function renderStats(){
  <div class="grid cols3"><div class="panel"><div class="label">Artilheiro</div><div class="leader">${scorer?.goals?esc(scorer.player.name):'—'}</div><div class="muted">${scorer?.goals||0} gol${scorer?.goals===1?'':'s'}</div></div><div class="panel"><div class="label">Líder de assistências</div><div class="leader">${assist?.assists?esc(assist.player.name):'—'}</div><div class="muted">${assist?.assists||0} assistência${assist?.assists===1?'':'s'}</div></div><div class="panel"><div class="label">Mais vezes melhor da rodada</div><div class="leader">${mvp?.mvps?esc(mvp.player.name):'—'}</div><div class="muted">${mvp?.mvps||0} vez${mvp?.mvps===1?'':'es'}</div></div></div>
  <div class="panel" style="margin-top:16px"><div class="share-preview" style="margin-bottom:12px">O botão <b>Compartilhar ranking</b> gera uma arte vertical com o nome do baba, temporada e Top 10 da categoria selecionada.</div><div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Jogador</th><th>Rodadas</th><th>Gols</th><th>Assist.</th><th>Amarelos</th><th>Vermelhos</th><th>Azuis</th><th>Melhor</th><th>Títulos</th></tr></thead><tbody>${sorted.map((x,i)=>`<tr><td class="rank-num">${i+1}</td><td><b>${esc(x.player.name)}</b></td><td>${x.rounds}</td><td>${x.goals}</td><td>${x.assists}</td><td>${x.yellow}</td><td>${x.red}</td><td>${x.blue}</td><td>${x.mvps}</td><td>${x.championships}</td></tr>`).join('')}</tbody></table></div></div>`
 }
-function openPlayerHistory(id){selectedPlayerHistoryId=id;currentView='player-history';document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));render()}
+function openPlayerHistory(id){selectedPlayerHistoryId=id;currentView='player-history';document.querySelectorAll('#nav button,#mobileNav button').forEach(b=>b.classList.remove('active'));render()}
 function renderPlayerHistory(){
  const p=playerById(selectedPlayerHistoryId);if(!p||p.baba_id!==state.activeBabaId){go('players');return}const pRows=state.presence.filter(x=>x.player_id===p.id&&scopedRounds().some(r=>r.id===x.round_id));const roundIds=[...new Set(pRows.map(x=>x.round_id))];const rounds=scopedRounds().filter(r=>roundIds.includes(r.id)).sort((a,b)=>String(b.played_on).localeCompare(String(a.played_on)));const agg={goals:0,assists:0,yellow:0,red:0,blue:0,mvps:0,titles:0};rounds.forEach(r=>{const st=state.stats.find(x=>x.round_id===r.id&&x.player_id===p.id);if(st){agg.goals+=Number(st.goals)||0;agg.assists+=Number(st.assists)||0;agg.yellow+=Number(st.yellow_cards)||0;agg.red+=Number(st.red_cards)||0;agg.blue+=Number(st.blue_cards)||0}if(r.best_player_id===p.id)agg.mvps++;const team=teamCodeForPlayer(r.id,p.id);if(team&&r.champion_team_code===team)agg.titles++});const roles=[p.primary_role,...(p.secondary_roles||[])].filter(Boolean);
  document.getElementById('view').innerHTML=`<div class="topbar"><div><button class="btn small ghost" onclick="go('players')">← Jogadores</button><h1 style="margin-top:10px">${esc(p.name)}</h1><div class="muted">Histórico individual em ${esc(activeBaba()?.name||'Nosso Baba')}.</div></div><div class="ovr ovr-${tier(p.ovr_final)}" style="width:70px;height:70px;font-size:28px;display:grid;place-items:center;border-radius:14px;font-weight:900">${p.ovr_final??'—'}</div></div><div class="grid cols3"><div class="panel"><div class="label">Rodadas</div><div class="stat">${rounds.length}</div></div><div class="panel"><div class="label">Gols</div><div class="stat">${agg.goals}</div></div><div class="panel"><div class="label">Assistências</div><div class="stat">${agg.assists}</div></div></div><div class="grid cols2" style="margin-top:16px"><div class="panel"><h3 class="section-title">Perfil atual</h3><div class="chips">${roles.map((r,i)=>`<span class="chip">${esc(r)}${i===0&&(p.specialist_roles||[]).includes(r)?' ++':''}</span>`).join('')}<span class="chip">INT ${p.intensity||3}</span></div><div class="attrs" style="margin-top:14px">${playerAttrs(p).map(([k,v])=>`<span>${k} <b>${v??'—'}</b></span>`).join('')}</div></div><div class="panel"><h3 class="section-title">Disciplina e destaques</h3><div class="grid cols3"><div><div class="label">Melhor</div><div class="leader">${agg.mvps}</div></div><div><div class="label">Títulos</div><div class="leader">${agg.titles}</div></div><div><div class="label">Cartões A/V/Az</div><div class="leader">${agg.yellow}/${agg.red}/${agg.blue}</div></div></div></div></div><div class="panel" style="margin-top:16px"><h3 class="section-title">Rodadas</h3>${rounds.length?rounds.map(r=>{const st=state.stats.find(x=>x.round_id===r.id&&x.player_id===p.id)||{};const team=teamCodeForPlayer(r.id,p.id);const pr=state.presence.find(x=>x.round_id===r.id&&x.player_id===p.id);return `<div class="history-row space"><div><b>${fmtDate(r.played_on)}</b> <span class="season-tag">${esc(seasonById(r.season_id)?.name||'—')}</span><div class="muted" style="margin-top:4px">${team?`Time ${team}`:(pr?.status==='reserve'?'Reserva':'Presente')} • ${statusLabel(r.status)}${team&&r.champion_team_code===team?' • campeão':''}</div></div><div class="muted">${Number(st.goals)||0} G • ${Number(st.assists)||0} AST${r.best_player_id===p.id?' • ⭐ melhor':''}</div></div>`}).join(''):'<div class="empty">Nenhuma rodada registrada.</div>'}</div>`
@@ -449,6 +558,11 @@ async function shareRankingImage(){const stats=aggregateBabaStats(statsSeason),[
 async function shareLineupImage(roundId=''){let d=roundDraft;if(roundId){const r=state.rounds.find(x=>x.id===roundId);if(!r)return alert('Rodada não encontrada.');d=roundBundle(r)}if(!d)return alert('Nenhuma rodada aberta.');const teams=teamsFor(d.teamCount);if(!teams.some(t=>(d.teams[t]||[]).length))return alert('Distribua os times antes de compartilhar.');const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const ctx=cv.getContext('2d');ctx.fillStyle='#0b1220';ctx.fillRect(0,0,1080,1350);drawShareHeader(ctx,'ESCALAÇÕES',fmtDate(d.date));let y=245;const boxH=Math.min(260,Math.floor(1000/teams.length));teams.forEach(t=>{ctx.fillStyle='#111827';ctx.fillRect(55,y,970,boxH-14);ctx.fillStyle='#f5d46f';ctx.font='900 34px system-ui';ctx.fillText(`TIME ${t}`,82,y+45);ctx.fillStyle='#fff';ctx.font='600 25px system-ui';const names=(d.teams[t]||[]).map(id=>playerById(id)?.name).filter(Boolean);const perCol=Math.ceil(names.length/2);names.forEach((name,i)=>{const col=i>=perCol?1:0,row=col?i-perCol:i;ctx.fillText(name,90+col*455,y+88+row*34)});y+=boxH});ctx.fillStyle='#718178';ctx.font='500 22px system-ui';ctx.fillText('Gerado no Nosso Baba',55,1310);await canvasDownloadOrShare(cv,'escalacao-nosso-baba.png','Escalação — Nosso Baba')}
 
 renderSession();
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
 </script>
 </body>
 </html>

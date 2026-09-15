@@ -1,11 +1,9 @@
-Nosso Baba V4.0
+Nosso Baba V4.0.1
 
-Arquivos para publicar na raiz do repositório GitHub:
-- index.html
-- manifest.webmanifest
-- sw.js
-- icon-192.png
-- icon-512.png
+Correções mobile:
+- colunas fixas das tabelas totalmente opacas durante rolagem horizontal;
+- remoção do vazamento visual à esquerda das tabelas;
+- campos numéricos das estatísticas da rodada mais compactos;
+- cache PWA atualizado para V4.0.1.
 
-A Vercel publicará automaticamente após o commit na branch main.
-A PWA é instalável em navegadores compatíveis. Os dados continuam online no Supabase; o service worker mantém apenas a casca do app para abertura mais rápida e fallback básico.
+Banco e Supabase: sem alterações.

@@ -1,9 +1,9 @@
-Nosso Baba V4.0.2
+Nosso Baba V4.0.3
 
-- Fundo de login dedicado para desktop e mobile.
-- Desktop: assets/login-desktop.webp
-- Mobile: assets/login-mobile.webp
-- Caixa de login permanece sólida e legível.
-- Service Worker atualizado para V4.0.2 e cacheia as novas imagens.
+Correção do fundo de login:
+- imagens desktop/mobile embutidas diretamente no index.html;
+- não depende mais da pasta assets no deploy;
+- desktop e mobile continuam usando imagens diferentes;
+- cache da PWA atualizado para v4.0.3.
 
-Ao publicar no GitHub, envie TODOS os arquivos e a pasta assets para a raiz do repositório.
+Envie index.html, manifest.webmanifest, sw.js, icon-192.png e icon-512.png para a raiz do GitHub.

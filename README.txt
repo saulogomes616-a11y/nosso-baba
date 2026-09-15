@@ -1,16 +1,20 @@
-Nosso Baba V4.1.0
+Nosso Baba V4.0.4
 
-Novidades:
-- novo papel Integrante: entra com conta e vê o Baba em modo consulta;
-- dono/admin continuam com acesso de gerenciamento;
-- dono pode adicionar conta por e-mail como Integrante ou Administrador;
-- vínculo opcional entre conta e jogador do elenco;
-- integrantes veem jogadores, rodadas, histórico, rankings e gravações, mas não veem botões de edição;
-- tela sem Baba agora explica que a conta pode ser adicionada a um Baba existente;
-- mantém o fundo de login desktop/mobile embutido no index.html.
+Correções desta versão:
+- O modal "+ Novo Baba" agora mantém as ações "Cancelar" e "Criar e abrir Baba" sempre acessíveis, inclusive no celular.
+- Configurar Baba agora possui uma "Zona de perigo" para excluir o Baba inteiro.
+- A exclusão é exclusiva do dono, exige digitar exatamente o nome do Baba e uma confirmação final.
+- Fotos, logo e vídeos enviados ao Storage são removidos antes da exclusão do banco.
 
-IMPORTANTE — ordem de atualização:
-1. No Supabase > SQL Editor, execute todo o arquivo nosso_baba_v4_1_members.sql.
-2. Depois envie para a raiz do GitHub: index.html, manifest.webmanifest, sw.js, icon-192.png e icon-512.png.
-3. O arquivo SQL não precisa ficar no site; ele pode ser guardado apenas como histórico no repositório, se quiser.
-4. Aguarde o deploy automático da Vercel e faça um recarregamento completo.
+IMPORTANTE — uma vez apenas:
+Antes de usar "Excluir Baba", abra o SQL Editor do Supabase e execute o arquivo:
+  nosso_baba_v4_0_4_delete_baba.sql
+
+Depois, envie para a raiz do GitHub:
+- index.html
+- sw.js
+- manifest.webmanifest
+- icon-192.png
+- icon-512.png
+
+O arquivo SQL não precisa ir para a Vercel; ele só precisa ser executado uma vez no Supabase.

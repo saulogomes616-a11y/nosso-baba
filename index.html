@@ -105,6 +105,20 @@ input:focus,select:focus,textarea:focus{border-color:#3b9f68;box-shadow:0 0 0 3p
 }
 @media(max-width:380px){.presence-grid{grid-template-columns:1fr}.mobile-header .brand-mark{display:none}.mobile-baba-select{width:48vw}.mobile-bottom-nav button{font-size:9px}}
 @media(display-mode:standalone){.pwa-browser-only{display:none!important}}
+/* ===== V4.0.6 — modal Criar Baba acima da navegação mobile ===== */
+@media(max-width:900px){
+  /* O cabeçalho (z-index 85) e a barra inferior (88) não podem ficar acima do modal. */
+  .modal{z-index:120}
+  #babaCreateModal .space{
+    flex:0 0 auto;
+    position:relative;
+    z-index:6;
+    margin-bottom:4px;
+    background:#0f172a;
+  }
+  #babaCreateModal .space .btn{min-height:44px}
+}
+
 /* ===== V4.0.5 — correção do Criar Baba no mobile ===== */
 @media(max-width:900px){
   #babaCreateModal{align-items:stretch;padding:0}

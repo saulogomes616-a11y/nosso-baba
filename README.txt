@@ -1,9 +1,9 @@
-Nosso Baba V4.0.1
+Nosso Baba V4.0.2
 
-Correções mobile:
-- colunas fixas das tabelas totalmente opacas durante rolagem horizontal;
-- remoção do vazamento visual à esquerda das tabelas;
-- campos numéricos das estatísticas da rodada mais compactos;
-- cache PWA atualizado para V4.0.1.
+- Fundo de login dedicado para desktop e mobile.
+- Desktop: assets/login-desktop.webp
+- Mobile: assets/login-mobile.webp
+- Caixa de login permanece sólida e legível.
+- Service Worker atualizado para V4.0.2 e cacheia as novas imagens.
 
-Banco e Supabase: sem alterações.
+Ao publicar no GitHub, envie TODOS os arquivos e a pasta assets para a raiz do repositório.

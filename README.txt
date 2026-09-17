@@ -1,44 +1,34 @@
-NOSSO BABA V4.3.0
+NOSSO BABA V4.4.0
 
-NOVIDADES DESTA VERSÃO
+NOVIDADE PRINCIPAL — “SUA CARTINHA” PARA INTEGRANTES
 
-1) ESTATÍSTICAS DIRETO NA RODADA AO VIVO
-- Ao alterar o placar, o modo ao vivo cria automaticamente um campo para cada gol daquele time.
-- Em cada gol você pode escolher quem marcou e, opcionalmente, quem deu a assistência.
-- Há botões “+ Cartão Time A/B” (ou os times que estiverem em campo) para lançar amarelo, vermelho ou azul sem procurar o jogador numa tabela grande.
-- Substitutos e enxertos que estiverem em campo aparecem normalmente nas opções.
-- Ao registrar o resultado, os eventos daquele jogo são somados aos totais da rodada.
-- Ao desfazer/remover um jogo, os eventos registrados naquele jogo também são estornados.
-- Se o andamento for salvo no meio de um jogo, placar, gols/assistências ainda em preenchimento e cartões atuais ficam no live_state.
-- A antiga tabela completa de estatísticas continua existindo, mas em rodadas ao vivo fica recolhida em “Correção manual das estatísticas”.
-- Rodadas anteriores continuam usando a tabela completa, já que não é razoável reconstruir lance a lance.
+- Contas com papel Integrante não veem mais a lista completa de Jogadores pela interface.
+- Para Integrante, a aba “Jogadores” passa a se chamar “Sua cartinha” no desktop e no mobile.
+- O jogador exibido é definido pelo vínculo feito em Configurar Baba > Pessoas com acesso.
+- A tela mostra apenas o jogador vinculado àquela conta: imagem/cartinha em destaque, OVR, posições, intensidade, atributos e estatísticas pessoais da temporada atual.
+- Há um botão “Meu histórico” para abrir somente o histórico daquele jogador.
+- Mesmo que alguém tente abrir o histórico de outro jogador pela interface, uma conta Integrante é redirecionada para o próprio perfil.
+- Se a conta ainda não estiver vinculada a um jogador, a tela explica ao usuário que o dono do Baba precisa fazer o vínculo.
+- Dono e Administradores continuam vendo a aba Jogadores completa, com importação, edição e todas as avaliações.
 
-2) REABRIR TEMPORADA
-- Uma temporada encerrada mostra “Reabrir temporada”.
-- Reabrir remove os snapshots congelados de retrospectiva/seleção e libera a temporada para correções.
-- A temporada atual mais nova NÃO é apagada e continua sendo a ativa.
-- Depois das correções, encerre novamente a temporada reaberta para gerar uma nova retrospectiva e seleção.
+IMAGEM / CARTINHA
 
-3) IMPORTAR JOGADORES POR LISTA/TXT
-- Aba Jogadores > “Importar lista/TXT”.
-- Um nome por linha já basta.
-- Linhas somente com nome viram jogadores de linha, sem OVR e sem posição definida; isso permite usar o sorteio mesmo em grupos que não querem cadastrar atributos.
-- Formato opcional com ponto e vírgula:
-  João Neto; GOL
-  Joaquim; ZAG
-  Luan; ALA; MEI,ZAG
-- Numeração de lista (1., 2., - etc.) é removida automaticamente.
-- Nomes que já existirem no mesmo Baba são ignorados para evitar duplicidade.
-- O cadastro individual continua disponível; nele, somente o nome é obrigatório na prática.
+- O campo de upload no cadastro do jogador agora deixa claro que pode receber uma imagem/cartinha.
+- Na tela “Sua cartinha”, o arquivo aparece inteiro e centralizado, sem o recorte circular do campinho.
+- Nos campinhos a mesma imagem continua sendo usada como avatar, com recorte circular.
+
+PESSOAS COM ACESSO
+
+- A seção agora destaca que o vínculo com um jogador é o que define a cartinha mostrada para um Integrante.
+- Não houve alteração de banco nesta versão: o vínculo player_id já existe desde a V4.1.1.
 
 BANCO DE DADOS
-Esta atualização é incremental e pressupõe que a V4.2.0 já foi aplicada.
-Execute no Supabase > SQL Editor:
-  nosso_baba_v4_3_0_live_stats.sql
 
-O SQL apenas adiciona a coluna matches.stat_events (JSON). Não apaga rodadas, jogadores ou estatísticas existentes.
+NÃO há SQL novo para a V4.4.0.
+Ela pressupõe que o SQL corrigido da V4.1.1 (acessos + player_id) já foi aplicado.
 
 ATUALIZAÇÃO NO GITHUB
+
 Na raiz do repositório, substitua:
 - index.html
 - sw.js
@@ -47,12 +37,12 @@ O manifest e os ícones estão incluídos apenas por conveniência.
 Depois faça commit na branch main; a Vercel deve publicar automaticamente.
 
 TESTE RECOMENDADO
-1. Crie/abra uma rodada de teste com A x B.
-2. Coloque 2 x 1 no placar.
-3. Confira se aparecem 2 linhas de gol para um time e 1 para o outro.
-4. Escolha autores/assistências e lance um cartão.
-5. Registre o resultado e confira os totais na “Correção manual das estatísticas”.
-6. Use “Desfazer último jogo” e confirme que gols/assistências/cartões voltam aos totais anteriores.
-7. Salve um andamento no meio de um jogo e reabra para verificar que os lances atuais permanecem.
-8. Na aba Jogadores, importe uma lista curta por texto/TXT.
-9. Em Estatísticas, selecione uma temporada encerrada e teste “Reabrir temporada” somente numa temporada de teste primeiro.
+
+1. No dono/admin, abra Configurar Baba > Pessoas com acesso.
+2. Pegue uma conta Integrante e vincule-a ao jogador correspondente.
+3. Entre nessa conta Integrante.
+4. Confira se “Jogadores” virou “Sua cartinha” no menu.
+5. Abra a aba e confirme que somente o jogador vinculado aparece, com a imagem inteira e seus dados.
+6. Abra “Meu histórico” e confirme que retorna ao próprio jogador.
+7. Teste também uma conta Integrante sem jogador vinculado para conferir a mensagem orientando o vínculo.
+8. Entre novamente como administrador e confirme que a lista completa de Jogadores continua normal.

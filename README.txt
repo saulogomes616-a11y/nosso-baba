@@ -1,18 +1,15 @@
-Nosso Baba V4.5.0
+Nosso Baba V4.5.1
 
-Principais novidades:
-- Nova área Financeiro: entradas, saídas, saldo em caixa e resultado mensal.
-- Despesas classificadas como fixas ou variáveis.
-- Mensalidade padrão e valor avulso editáveis em Configurar Baba.
-- Chave Pix e identificação do Pix editáveis e visíveis aos integrantes.
-- Confirmação de mensalidade/avulso integrada à disponibilidade da Nova Rodada.
-- Isenção e liberação manual sem criar entrada financeira falsa.
-- Novas rodadas iniciam com os jogadores financeiramente liberados; rodadas anteriores continuam com presença manual.
-- Estatísticas com Top 5 / Top 10 / Todos e escolha das colunas visíveis.
-- Arte combinada de estatísticas agora usa Top 10 por categoria.
+Atualização de usabilidade do Financeiro:
+- busca por nome em pagamentos mensais
+- busca por nome em pagamentos avulsos/convidados
+- cadastro rápido de convidado com OVR/atributos 75
+- confirmação de pagamentos em lista (ex.: "Azulão associado" / "Carlos pago")
+- início mostra "Jogadores cadastrados"
 
-Banco de dados:
-A migração v4_5_0_finance_and_payments já foi aplicada diretamente ao projeto Supabase conectado nesta conversa.
+Supabase:
+- nenhuma migração nova é necessária nesta versão; usa a estrutura financeira criada na V4.5.0.
 
-Deploy:
-Substitua index.html e sw.js na raiz do GitHub. manifest.webmanifest pode ser substituído também para atualizar a descrição da PWA.
+Publicação:
+- substitua index.html e sw.js no GitHub.
+- manifest e ícones podem permanecer iguais.

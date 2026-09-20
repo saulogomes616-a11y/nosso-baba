@@ -1,22 +1,18 @@
-NOSSO BABA V4.4.1
+Nosso Baba V4.5.0
 
-Correções desta versão:
-- Separação persistente entre rodada AO VIVO e rodada HISTÓRICA.
-- Rodadas históricas não calculam pontos para goleiros, pois o rodízio antigo pode ser incerto.
-- Nova opção de rotação "Saem os dois" quando há 4 times / dois times na fila.
-- No ao vivo, o próximo confronto é atualizado imediatamente após registrar o jogo.
-- Com menos goleiros do que times, os goleiros permanecem vinculados ao lado/gol e o time que entra herda aquele goleiro.
-- Cadastro de rodadas anteriores agora sugere automaticamente o próximo confronto ao usar "+ Próximo jogo".
-- A rotação histórica passa a ser explícita: Time X permanece / Time Y permanece / Saem os dois / Não informado.
-- Histórico exibe a rotação de cada partida.
+Principais novidades:
+- Nova área Financeiro: entradas, saídas, saldo em caixa e resultado mensal.
+- Despesas classificadas como fixas ou variáveis.
+- Mensalidade padrão e valor avulso editáveis em Configurar Baba.
+- Chave Pix e identificação do Pix editáveis e visíveis aos integrantes.
+- Confirmação de mensalidade/avulso integrada à disponibilidade da Nova Rodada.
+- Isenção e liberação manual sem criar entrada financeira falsa.
+- Novas rodadas iniciam com os jogadores financeiramente liberados; rodadas anteriores continuam com presença manual.
+- Estatísticas com Top 5 / Top 10 / Todos e escolha das colunas visíveis.
+- Arte combinada de estatísticas agora usa Top 10 por categoria.
 
-SUPABASE
-A migração V4.4.1 já foi aplicada diretamente ao projeto Supabase conectado durante a criação desta versão.
-O arquivo nosso_baba_v4_4_1_round_flow.sql fica incluído apenas para referência e reprodução.
+Banco de dados:
+A migração v4_5_0_finance_and_payments já foi aplicada diretamente ao projeto Supabase conectado nesta conversa.
 
-GITHUB / VERCEL
-Substitua na raiz do repositório:
-- index.html
-- sw.js
-
-Os demais arquivos podem permanecer como estão. O service worker usa o cache nosso-baba-v4-4-1.
+Deploy:
+Substitua index.html e sw.js na raiz do GitHub. manifest.webmanifest pode ser substituído também para atualizar a descrição da PWA.

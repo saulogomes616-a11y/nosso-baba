@@ -1174,6 +1174,75 @@ function truncateCanvasText(ctx,text,maxWidth){text=String(text||'');if(ctx.meas
 function drawCanvasAvatar(ctx,p,img,x,y,r,accent='#f5d46f'){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();if(img){const scale=Math.max((r*2)/img.width,(r*2)/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,x-w/2,y-h/2,w,h)}else{ctx.fillStyle='#172033';ctx.fillRect(x-r,y-r,r*2,r*2);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`800 ${Math.round(r*.72)}px system-ui`;ctx.fillText(canvasInitials(p?.name),x,y+2)}ctx.restore();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.lineWidth=5;ctx.strokeStyle=accent;ctx.stroke();ctx.textAlign='left';ctx.textBaseline='alphabetic'}
 function drawCanvasPlayerLabel(ctx,p,role,x,y,maxW=190){ctx.font='800 20px system-ui';const roleText=String(role||''),suffix=roleText?` · ${roleText}`:'',room=Math.max(54,maxW-ctx.measureText(suffix).width-24),name=truncateCanvasText(ctx,p?.name||'Jogador',room),label=name+suffix,w=Math.min(maxW,Math.max(92,ctx.measureText(label).width+24));canvasRoundRect(ctx,x-w/2,y,w,34,12,'rgba(6,17,13,.9)');ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(name,x-ctx.measureText(suffix).width/2,y+23);if(suffix){ctx.fillStyle='#f5d46f';ctx.fillText(suffix,x+ctx.measureText(name).width/2,y+23)}ctx.textAlign='left'}
 function drawCanvasPitch(ctx,x,y,w,h){const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#12633a');g.addColorStop(1,'#083d28');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=5;ctx.strokeRect(x+6,y+6,w-12,h-12);ctx.beginPath();ctx.moveTo(x,y+h/2);ctx.lineTo(x+w,y+h/2);ctx.stroke();ctx.beginPath();ctx.arc(x+w/2,y+h/2,Math.min(w,h)*.11,0,Math.PI*2);ctx.stroke();ctx.strokeRect(x+w*.24,y+6,w*.52,h*.18);ctx.strokeRect(x+w*.24,y+h-h*.18-6,w*.52,h*.18);ctx.beginPath();ctx.arc(x+w/2,y+h/2,5,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.8)';ctx.fill()}
+
+function shareRosterForTeam(d,t){return (d?.teams?.[t]||[]).map(playerById).filter(Boolean)}
+function shareReservePlayersForTeam(d,t){
+ const teamCodes=teamsFor(d.teamCount),assigned=new Set(teamCodes.flatMap(code=>d?.teams?.[code]||[]));
+ return (d.presentPlayerIds||[]).filter(id=>!assigned.has(id)&&d.reserveAssignments?.[id]===t).map(playerById).filter(Boolean)
+}
+function shareUnassignedReservePlayers(d){
+ const teamCodes=teamsFor(d.teamCount),assigned=new Set(teamCodes.flatMap(code=>d?.teams?.[code]||[]));
+ return (d.presentPlayerIds||[]).filter(id=>!assigned.has(id)&&!d.reserveAssignments?.[id]).map(playerById).filter(Boolean)
+}
+function drawShareRosterRow(ctx,name,x,y,w,index){
+ ctx.fillStyle=index%2===0?"rgba(255,255,255,.035)":"rgba(255,255,255,.015)";
+ canvasRoundRect(ctx,x,y,w,48,10,ctx.fillStyle);
+ ctx.fillStyle="#f5d46f";ctx.font="800 21px system-ui";ctx.fillText(String(index+1).padStart(2,"0"),x+18,y+32);
+ ctx.fillStyle="#fff";ctx.font="700 23px system-ui";ctx.fillText(truncateCanvasText(ctx,name,w-82),x+62,y+32)
+}
+async function shareLineupImage(){
+ if(!roundDraft)return alert("Abra ou crie uma rodada primeiro.");
+ const d=roundDraft,teamCodes=teamsFor(d.teamCount);
+ if(!teamCodes.some(t=>shareRosterForTeam(d,t).length))return alert("Distribua os jogadores nos times antes de compartilhar.");
+ const cols=teamCodes.length===1?1:2,rows=Math.ceil(teamCodes.length/cols),gap=24,margin=50,top=235,cardW=(1080-margin*2-gap*(cols-1))/cols;
+ const cardH=Math.max(390,...teamCodes.map(t=>{const roster=shareRosterForTeam(d,t),res=shareReservePlayersForTeam(d,t);return 120+roster.length*56+(res.length?72+res.length*50:0)+34}));
+ const unassigned=shareUnassignedReservePlayers(d),unassignedH=unassigned.length?82+Math.ceil(unassigned.length/2)*46:0;
+ const cv=document.createElement("canvas");cv.width=1080;cv.height=top+rows*(cardH+gap)+unassignedH+90;
+ const ctx=cv.getContext("2d");ctx.fillStyle="#0b1220";ctx.fillRect(0,0,cv.width,cv.height);
+ drawShareHeader(ctx,"TIMES SORTEADOS",fmtDate(d.date));
+ teamCodes.forEach((t,i)=>{
+  const col=i%cols,row=Math.floor(i/cols),x=margin+col*(cardW+gap),y=top+row*(cardH+gap),roster=shareRosterForTeam(d,t),res=shareReservePlayersForTeam(d,t);
+  canvasRoundRect(ctx,x,y,cardW,cardH,18,"#111827","rgba(245,212,111,.18)");
+  ctx.fillStyle="#f5d46f";ctx.font="900 30px system-ui";ctx.fillText("TIME "+t,x+24,y+48);
+  ctx.fillStyle="#52645b";ctx.fillRect(x+24,y+65,cardW-48,2);
+  let yy=y+84;
+  roster.forEach((p,j)=>{drawShareRosterRow(ctx,p.name,x+22,yy,cardW-44,j);yy+=56});
+  if(res.length){
+   yy+=12;ctx.fillStyle="#86efac";ctx.font="800 19px system-ui";ctx.fillText("RESERVAS",x+24,yy+24);yy+=42;
+   res.forEach((p,j)=>{ctx.fillStyle="#d7e3dc";ctx.font="650 21px system-ui";ctx.fillText("• "+truncateCanvasText(ctx,p.name,cardW-62),x+28,yy+28);yy+=50})
+  }
+ });
+ if(unassigned.length){
+  const y=top+rows*(cardH+gap)+10;
+  ctx.fillStyle="#94a3b8";ctx.font="800 20px system-ui";ctx.fillText("RESERVAS SEM TIME DEFINIDO",margin,y+25);
+  unassigned.forEach((p,i)=>{const col=i%2,row=Math.floor(i/2),x=margin+col*490;ctx.fillStyle="#d7e3dc";ctx.font="650 21px system-ui";ctx.fillText("• "+truncateCanvasText(ctx,p.name,430),x,y+67+row*46)})
+ }
+ ctx.fillStyle="#60756b";ctx.font="500 20px system-ui";ctx.fillText("Gerado no Nosso Baba",margin,cv.height-32);
+ await canvasDownloadOrShare(cv,"times-sorteados-nosso-baba.png","Times sorteados — Nosso Baba")
+}
+async function shareTeamLineupImage(t){
+ if(!roundDraft)return alert("Abra ou crie uma rodada primeiro.");
+ const d=roundDraft,teamCodes=teamsFor(d.teamCount);
+ if(!teamCodes.includes(t))return alert("Time não encontrado nesta rodada.");
+ const roster=shareRosterForTeam(d,t),res=shareReservePlayersForTeam(d,t);
+ if(!roster.length&&!res.length)return alert("Este time ainda não possui jogadores.");
+ const total=roster.length+res.length,cv=document.createElement("canvas");
+ cv.width=1080;cv.height=Math.max(980,430+total*70+(res.length?80:0));
+ const ctx=cv.getContext("2d");ctx.fillStyle="#0b1220";ctx.fillRect(0,0,cv.width,cv.height);
+ drawShareHeader(ctx,"TIME "+t,fmtDate(d.date));
+ const x=95,y=255,w=890,h=cv.height-370;
+ canvasRoundRect(ctx,x,y,w,h,22,"#111827","rgba(245,212,111,.2)");
+ ctx.fillStyle="#f5d46f";ctx.font="900 26px system-ui";ctx.fillText("JOGADORES",x+35,y+55);
+ let yy=y+82;
+ roster.forEach((p,j)=>{drawShareRosterRow(ctx,p.name,x+30,yy,w-60,j);yy+=62});
+ if(res.length){
+  yy+=18;ctx.fillStyle="#86efac";ctx.font="900 24px system-ui";ctx.fillText("RESERVAS",x+35,yy+28);yy+=54;
+  res.forEach((p,j)=>{drawShareRosterRow(ctx,p.name,x+30,yy,w-60,j);yy+=62})
+ }
+ ctx.fillStyle="#60756b";ctx.font="500 20px system-ui";ctx.fillText("Gerado no Nosso Baba",95,cv.height-42);
+ await canvasDownloadOrShare(cv,"time-"+String(t).toLowerCase()+"-nosso-baba.png","Time "+t+" — Nosso Baba")
+}
+
 function formationNameFor(d,t){const code=d.formations?.[t]?.code||'balanced';if(code==='custom')return'Personalizada';return formationPreset(d.linePlayersPerTeam,code)?.name||'Equilibrada'}
 function bundleTeamAssignments(d,t){const line=(d.teams?.[t]||[]).map(playerById).filter(p=>p&&p.player_type!=='goalkeeper'),roles=d.formations?.[t]?.rolesByPlayer||{};if(line.every(p=>roles[p.id]))return line.map(p=>({player:p,role:roles[p.id]}));const preset=d.formations?.[t]?.code&&d.formations[t].code!=='custom'?formationPreset(d.linePlayersPerTeam,d.formations[t].code):null;return suggestedAssignment(line,preset?.slots?.length===line.length?preset.slots:null)}
 async function drawCanvasTeamOnPitch(ctx,d,t,images,pitch,side='single',goalkeeperId='',subs=[]){const assignments=applySubstitutionsToAssignments(bundleTeamAssignments(d,t),subs,t),coords=pitchCoordinates(assignments,side),accent=side==='away'?'#93c5fd':side==='home'?'#f5d46f':'#f5d46f';for(const c of coords){const px=pitch.x+pitch.w*c.x/100,py=pitch.y+pitch.h*c.y/100;drawCanvasAvatar(ctx,c.player,images.get(c.player.id),px,py,39,accent);drawCanvasPlayerLabel(ctx,c.player,c.badge?`${c.role} • ${c.badge}`:c.role,px,side==='away'?py-79:py+45,175)}let gk=goalkeeperId?playerById(goalkeeperId):(d.teams?.[t]||[]).map(playerById).find(p=>p?.player_type==='goalkeeper');if(gk){const gx=pitch.x+pitch.w*.5,gy=pitch.y+pitch.h*(side==='away'?.05:side==='home'?.95:.92);drawCanvasAvatar(ctx,gk,images.get(gk.id),gx,gy,39,'#86efac');drawCanvasPlayerLabel(ctx,gk,'GOL',gx,side==='away'?gy+45:gy-79,175)}}
@@ -1194,6 +1263,6 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
   window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
-<!-- Nosso Baba V4.4.0 -->
+<!-- Nosso Baba V4.8.2 -->
 </body>
 </html>
